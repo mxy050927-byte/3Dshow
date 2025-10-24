@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>三维重建展示</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", sans-serif;
+      background: #f4f6f9;
+      color: #333;
+    }
+
+    /* ===== 顶部标题区 ===== */
+    header {
+      text-align: center;
+      padding: 60px 20px 30px;
+      background: linear-gradient(to bottom, #ffffff, #f4f6f9);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 700;
+      color: #1a4fff;
+      letter-spacing: 1px;
+    }
+    header p {
+      margin-top: 10px;
+      font-size: 15px;
+      color: #666;
+    }
+    .divider {
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(to right, #1a4fff, #4cb9ff);
+      border-radius: 2px;
+      margin: 20px auto 0;
+    }
+
+    /* ===== 主展示区 ===== */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+      width: 90%;
+      max-width: 1400px;
+      margin: 40px auto 70px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      position: relative;
+      cursor: pointer;
+      transition: all 0.35s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 28px rgba(0,80,255,0.25);
+    }
+
+    .main-img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.5s ease;
+    }
+
+    .qr {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 60px;
+      height: 60px;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+
+    .info {
+      padding: 16px 18px 20px;
+    }
+    .info h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: #1a1a1a;
+      font-weight: 600;
+    }
+    .info p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* ===== 弹窗放大 ===== */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      animation: fadeIn 0.3s ease;
+    }
+    .modal.active { display: flex; }
+    .modal img {
+      max-width: 88%;
+      max-height: 88%;
+      border-radius: 14px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+      animation: zoomIn 0.3s ease;
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* ===== 底部信息 ===== */
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 13px;
+      color: #999;
+      background: #f4f6f9;
+      border-top: 1px solid #e5e7ec;
+    }
+
+    /* ===== 响应式 ===== */
+    @media (max-width: 1100px) {
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+      .main-img { height: 240px; }
+    }
+    @media (max-width: 700px) {
+      .gallery { grid-template-columns: 1fr; }
+      .main-img { height: 220px; }
+      header h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>三维重建展示</h1>
+    <p>AI · 数字孪生 · 创新作品集</p>
+    <div class="divider"></div>
+  </header>
+
+  <div class="gallery">
+    <!-- 卡片示例（可复制修改） -->
+    <div class="card">
+      <img class="main-img" src="gifs/1.png" alt="模型1">
+      <img class="qr" src="qrcodes/1.png" alt="二维码1">
+      <div class="info">
+        <h3>基于多领域应用的北斗天线定位系统研究</h3>
+        <p>研究北斗系统和GPS系统在一般精度定位和高精度定位时采用的不同方案，重点介绍差分定位法及其实验验证。</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img class="main-img" src="gifs/2.png" alt="模型2">
+      <img class="qr" src="qrcodes/2.png" alt="二维码2">
+      <div class="info">
+        <h3>AGV小车无线充电装置的研究与设计</h3>
+        <p>研究AGV小车无线充电装置的设计与实现，包括电路方案、PCB设计与充电控制程序开发。</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img class="main-img" src="gifs/3.png" alt="模型3">
+      <img class="qr" src="qrcodes/3.png" alt="二维码3">
+      <div class="info">
+        <h3>基于GSM的远程无线抄表系统设计</h3>
+        <p>设计可远程传输电能数据的无线抄表系统，实现家用电能的智能检测与远程监控。</p>
+      </div>
+    </div>
+
+    <!-- 卡片示例 4 -->
+    <div class="card">
+      <img class="main-img" src="gifs/4.png" alt="模型4">
+      <img class="qr" src="qrcodes/4.png" alt="二维码4">
+      <div class="info">
+        <h3>创意盘绘作品</h3>
+        <p>通过创意盘绘作品，展示学生的设计能力和创新精神。</p>
+      </div>
+    </div>
+    <!-- 卡片示例 5 -->
+    <div class="card">
+      <img class="main-img" src="gifs/5.png" alt="模型5"> 
+      <img class="qr" src="qrcodes/5.png" alt="二维码5">
+      <div class="info">
+        <h3>创意盘绘作品</h3>
+        <p>通过创意盘绘作品，展示学生的设计能力和创新精神。</p>
+      </div>
+    </div>
+    <!-- 卡片示例 6 -->
+    <div class="card">    
+      <img class="main-img" src="gifs/6.png" alt="模型6">
+      <img class="qr" src="qrcodes/6.png" alt="二维码6">
+      <div class="info">
+        <h3>基于多领域应用的北斗天线定位系统研究</h3>
+        <p>研究北斗系统和GPS系统在一般精度定位和高精度定位时采用的不同方案，重点介绍高精度定位使用的差分定位法,包括其系统的组成、工作理以及在相对定位姿态测量上的应用；通过对差分定位系统硬件搭建以及差分数据处理软件配置；对北斗差分定位系统完成测试与分析。</p>
+      </div>
+    </div>    
+    <!-- 更多卡片可复制添加 -->
+  </div>
+
+  <!-- 图片弹窗 -->
+  <div class="modal" id="modal">
+    <img src="" alt="预览图">
+  </div>
+
+  <script>
+    const cards = document.querySelectorAll('.card');
+    const modal = document.getElementById('modal');
+    const modalImg = modal.querySelector('img');
+
+    cards.forEach(card => {
+      const img = card.querySelector('.main-img');
+      img.addEventListener('click', (e) => {
+        e.stopPropagation();
+        modalImg.src = img.src;
+        modal.classList.add('active');
+      });
+    });
+
+    modal.addEventListener('click', () => {
+      modal.classList.remove('active');
+    });
+  </script>
+</body>
+</html>
